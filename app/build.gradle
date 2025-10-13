@@ -19,7 +19,7 @@ application {
 
 teavm {
     all {
-        mainClass = 'org.pkg.app.App'
+        mainClass = application.mainClass
     }
     js {
         addedToWebApp = true
