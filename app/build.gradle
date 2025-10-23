@@ -10,6 +10,7 @@ repositories {
 }
 
 dependencies {
+    // implementation files('libs/appb.jar')
     implementation teavm.libs.jsoApis
 }
 
@@ -20,13 +21,19 @@ application {
 teavm {
     all {
         mainClass = application.mainClass
+        // mainClass = 'org.pkg.app.PluginJS'
+
     }
     js {
         addedToWebApp = true
-        targetFileName = 'app.js'
+        // targetFileName = 'app.js'
+        moduleType = 'ES2015'
+        obfuscated = false
+        outOfProcess = true
     }
     wasmGC {
         addedToWebApp = true
-        targetFileName = 'app.wasm'
+        // targetFileName = 'app.wasm'
     }
 }
+
